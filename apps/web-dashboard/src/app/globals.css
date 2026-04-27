@@ -1,0 +1,57 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --cesium-toolbar-bg: #1e293b;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  background-color: #0f172a;
+  color: #f1f5f9;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+/* Cesium viewer full screen */
+.cesium-viewer-container {
+  position: absolute;
+  inset: 0;
+}
+
+/* Hide default Cesium credits bar (keep attribution in custom overlay) */
+.cesium-viewer-bottom {
+  display: none !important;
+}
+
+.cesium-widget-credits {
+  display: none !important;
+}
+
+/* Risk level badge colors */
+.risk-low { @apply bg-risk-low text-white; }
+.risk-medium { @apply bg-risk-medium text-white; }
+.risk-high { @apply bg-risk-high text-white; }
+.risk-extreme { @apply bg-risk-extreme text-white; }
+
+/* Overlay panel base styles */
+.panel {
+  @apply bg-surface-card border border-slate-700 rounded-xl shadow-2xl;
+}
+
+.panel-header {
+  @apply px-4 py-3 border-b border-slate-700 font-semibold text-slate-200 text-sm;
+}
+
+.panel-body {
+  @apply p-4;
+}

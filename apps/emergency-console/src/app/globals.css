@@ -1,0 +1,16 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body {
+  height: 100%;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+.card {
+  @apply bg-surface-card border border-slate-700 rounded-xl;
+}
+
+.stat-card {
+  @apply card p-4;
+}

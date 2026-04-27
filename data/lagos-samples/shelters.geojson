@@ -1,0 +1,76 @@
+{
+  "type": "FeatureCollection",
+  "name": "Lagos Emergency Shelters — Sample Dataset",
+  "_metadata": {
+    "description": "Emergency evacuation shelters in Lagos Metropolitan Area",
+    "source": "Synthesized sample data — verify with LASEMA before operational use",
+    "crs": "EPSG:4326",
+    "copyright": "Copyright (c) 2026 Flood Risk & Climate Alert System Contributors. All rights reserved."
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "shelter-001",
+      "properties": {
+        "name": "National Stadium Surulere",
+        "capacity": 2000,
+        "currentOccupancy": 0,
+        "status": "active",
+        "contact": "+234-1-000-0001",
+        "facilities": ["water", "sanitation", "medical", "food"]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [3.3608, 6.5006]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "shelter-002",
+      "properties": {
+        "name": "Lagos Island General Hospital",
+        "capacity": 500,
+        "currentOccupancy": 0,
+        "status": "active",
+        "contact": "+234-1-000-0002",
+        "facilities": ["medical", "water", "sanitation"]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [3.3958, 6.4541]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "shelter-003",
+      "properties": {
+        "name": "Ikeja Community Centre",
+        "capacity": 300,
+        "currentOccupancy": 0,
+        "status": "active",
+        "contact": "+234-1-000-0003",
+        "facilities": ["water", "food", "sanitation"]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [3.3488, 6.5958]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "shelter-004",
+      "properties": {
+        "name": "Lekki Conservation Centre",
+        "capacity": 600,
+        "currentOccupancy": 0,
+        "status": "active",
+        "contact": "+234-1-000-0004",
+        "facilities": ["water", "sanitation", "food"]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [3.5169, 6.4377]
+      }
+    }
+  ]
+}

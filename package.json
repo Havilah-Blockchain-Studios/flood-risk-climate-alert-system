@@ -1,0 +1,35 @@
+{
+  "name": "flood-risk-climate-alert-system",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Open source geospatial platform for flood risk visualization and emergency preparedness in Nigerian cities",
+  "workspaces": [
+    "apps/*",
+    "packages/*",
+    "services/*"
+  ],
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "clean": "turbo run clean && rm -rf node_modules",
+    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,js,jsx,json,md}\"",
+    "seed:lagos": "tsx scripts/seed-lagos.ts",
+    "fetch:osm": "tsx scripts/fetch-osm-data.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.5",
+    "pg": "^8.11.3",
+    "prettier": "^3.2.4",
+    "tsx": "^4.7.0",
+    "turbo": "^1.12.4",
+    "typescript": "^5.3.3"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "packageManager": "npm@10.2.4"
+}

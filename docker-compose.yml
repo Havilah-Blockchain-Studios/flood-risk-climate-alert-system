@@ -1,0 +1,55 @@
+# Copyright (c) 2026 Flood Risk & Climate Alert System Contributors. All rights reserved.
+
+version: "3.9"
+
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    container_name: flooddb
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: flood
+      POSTGRES_PASSWORD: flood
+      POSTGRES_DB: flooddb
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./services/api/src/migrations:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U flood -d flooddb"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build:
+      context: .
+      dockerfile: services/api/Dockerfile
+    container_name: flood-api
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://flood:flood@db:5432/flooddb
+      PORT: 3001
+      ALLOWED_ORIGINS: http://localhost:3000,http://localhost:3001,http://localhost:3003
+    ports:
+      - "3001:3001"
+
+  realtime-alerts:
+    build:
+      context: .
+      dockerfile: services/realtime-alerts/Dockerfile
+    container_name: flood-alerts
+    restart: unless-stopped
+    environment:
+      PORT: 3002
+      POLLING_INTERVAL_MS: "120000"
+      INTERNAL_SECRET: ${INTERNAL_SECRET:-dev-secret-change-in-prod}
+    ports:
+      - "3002:3002"
+
+volumes:
+  pgdata:
